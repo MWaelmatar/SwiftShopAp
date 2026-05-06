@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/order.css}">
+    <title>Order Confirmed</title>
+</head>
+<body>
+<header class="main-header">
+    <div class="logo">SwiftShop</div>
+</header>
+
+<div class="main-container">
+    <div class="success-card">
+        <div class="success-icon">✔</div>
+        <h2>Order Placed!</h2>
+        <p class="product-desc">Thank you for your purchase. Your order has been processed and is being prepared for shipment.</p>
+        <br>
+        <a th:href="@{/products}" class="btn-secondary">Return to Store</a>
+    </div>
+</div>
+</body>
+</html>

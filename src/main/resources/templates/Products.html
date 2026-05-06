@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftShop - Products</title>
+
+    <link rel="stylesheet" th:href="@{/css/Product.css}">
+</head>
+<body>
+
+<header class="main-header">
+    <div class="logo">SwiftShop</div>
+    <div class="nav-links">
+        <a th:href="@{/cart}" class="nav-item cart-link">🛒 View Cart
+            <span th:text="${cartItems != null ? #lists.size(cartItems) : ''}"></span>
+        </a>
+
+        <a th:href="@{/login}" class="btn-logout">Logout
+        </a>
+    </div>
+</header>
+
+<div class="main-container">
+    <h2>Our Latest Tech</h2>
+
+
+    <div class="product-grid" th:if="${not #lists.isEmpty(products)}">
+
+
+        <div class="product-card" th:each="product : ${products}">
+
+            <img th:src="${product.imageUrl}" alt="Product Image" class="product-img">
+
+            <div class="product-info">
+                <h3 class="product-title" th:text="${product.name}">Product Name</h3>
+                <p class="product-desc" th:text="${product.description}">Description</p>
+
+                <div class="price-container">
+                    <span class="currency">$</span>
+                    <span class="price" th:text="${#numbers.formatDecimal(product.price, 1, 2)}">0.00</span>
+                </div>
+
+                <p class="stock-status">
+                    Availability:
+                    <span th:text="${product.stock > 0 ? 'In Stock (' + product.stock + ')' : 'Out of Stock'}"
+                          th:class="${product.stock > 0} ? 'in-stock' : 'out-of-stock'">
+                    </span>
+                </p>
+
+                <form th:action="@{/cart/add/{id}(id=${product.id})}" method="post">
+                    <button type="submit" class="add-to-cart-btn" th:disabled="${product.stock == 0}">
+                        Add to Cart
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-message" th:if="${#lists.isEmpty(products)}">
+        <h3>No products found!</h3>
+        <p>Check your database seeding logic.</p>
+    </div>
+</div>
+
+</body>
+</html>
